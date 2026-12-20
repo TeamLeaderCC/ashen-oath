@@ -1,1 +1,1 @@
-Audio directory reserved for authored/licensed production assets. Version 0.3.0 currently synthesizes placeholder SFX and ambient music at runtime in `js/audio.js`; no external sound files are required. Add a license/source manifest for every imported audio asset before release.
+Audio directory reserved for authored/licensed production assets. Runtime currently uses Web Audio synthesis with limiter and buffer reuse.
