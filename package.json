@@ -1,11 +1,12 @@
 {
-  "name": "ashen-oath-prototype",
-  "version": "0.4.0",
+  "name": "ashen-oath",
+  "version": "0.7.0",
   "private": true,
   "type": "module",
-  "description": "ASHEN OATH - dark fantasy action horde roguelite",
+  "description": "ASHEN OATH - gothic action horde roguelite — Oathbound Edition",
   "scripts": {
     "test": "node --test tests/*.test.js",
-    "check": "node --check js/main.js && node --check js/game.js && node --check js/ui.js && node --check js/audio.js && node --check js/persistence.js && node --check js/utils.js && node --check data/game-data.js"
+    "check": "node --check js/main.js && node --check js/game.js && node --check js/ui.js && node --check js/audio.js && node --check js/persistence.js && node --check data/game-data.js",
+    "build:standalone": "python scripts/build-standalone.py"
   }
 }

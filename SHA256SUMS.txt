@@ -1,0 +1,6 @@
+bbf48078e3deb03f9f930b02e1605dbc8244a4e23eb754145f2c8d207c36ea54  index.html
+c10c82f05f915b94dbaa19573910343772cb7a6f53dc4743444b15896fef2a56  dist/ASHEN-OATH-0.7.0-standalone.html
+a0fb4a1bee14c8d40b2e178edbd79488cfb707a13a2a80e077efbe9aa84c2bb2  assets/sprites/warden-walk.png
+a18729c1638b6877af61f33bfbee96b12a199841115856babbfdf9735ba17bee  assets/sprites/enemy-walk-atlas.png
+42737236ff90590795ff8f6c3a20215c136af6e408a21b3e679e02b7724b7263  assets/sprites/boss-motion-atlas.png
+b81fe8e291d0f782b63406b51f7d6875adf1b39c4c94b465239466db3d84b391  assets/sprites/spirit-vfx-atlas.png

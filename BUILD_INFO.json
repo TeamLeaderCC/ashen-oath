@@ -1,0 +1,21 @@
+{
+  "product": "ASHEN OATH",
+  "version": "0.7.0",
+  "edition": "Oathbound Edition",
+  "release_status": "browser-release-candidate",
+  "entrypoints": {
+    "modular": "index.html",
+    "standalone": "dist/ASHEN-OATH-0.7.0-standalone.html"
+  },
+  "qa": {
+    "automated_tests_passed": 52,
+    "automated_tests_failed": 0,
+    "chromium_desktop_smoke": "passed",
+    "chromium_mobile_smoke": "passed"
+  },
+  "notes": [
+    "Hero/enemy/boss animation uses a mix of authored/generated directional sheets and procedural pose variants.",
+    "Music and SFX are original Web Audio synthesis, not recorded/mastered production audio.",
+    "Human playtesting and production animation/audio remain outstanding."
+  ]
+}
