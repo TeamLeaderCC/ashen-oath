@@ -1,1 +1,0 @@
-Sprite directory reserved for final pixel-art sprite atlases and animation sheets. The current Canvas renderer draws procedural placeholder geometry so gameplay can be iterated without external assets. Suggested frame/state requirements are in `docs/ART_AUDIO_DIRECTION.md`.
