@@ -9,6 +9,11 @@ export class Game {
     this.W=this.canvas.width;this.H=this.canvas.height;this.save=loadSave();this.controls={...this.save.controls};this.audio=new AudioEngine(this.save.settings);
     this.mode='title';this.character=this.save.selected||'Duelist';this.keys={};this.mouse={x:this.W/2,y:this.H/2,worldX:0,worldY:0,active:false};this.touch={x:0,y:0,active:false};
     this.last=performance.now();this.acc=0;this.speed=1;this.interactionProgress=0;this.interactionTarget=null;this.eHeld=false;this.log=[];this.shake=0;this.toastCooldown=0;this.runningRAF=0;
+
+this.particlePool = [];
+this.playerShotPool = [];
+this.enemyShotPool = [];
+    
     this.bindInputs();this.applyAccessibility();this.showTitle();this.loop=this.loop.bind(this);requestAnimationFrame(this.loop);
   }
   actionDown(action){return !!this.keys[String(this.controls[action]||'').toLowerCase()];}
