@@ -1,18 +1,101 @@
 export const CONFIG = {
-  version: '0.3.0',
+  version: '0.4.0',
   canvas: { width: 960, height: 600 },
   world: { width: 2200, height: 1600, margin: 60 },
-  run: { duration: 1800, stageSeconds: 300, shrineMin: 150, shrineMax: 255, shrineLife: 60, shrineHold: 1.5, bossTimes: [300, 600, 900, 1200, 1500], mimicUnlock: 600, reaperPortalDelay: 60, reaperKillDelay: 150 },
-  performance: { maxEnemies: 150, maxProjectiles: 320, maxParticles: 700, fixedStep: 1 / 60, maxFrameDelta: 0.1 },
-  economy: { normalDeath: 0.5, mimicDeath: 1, victory: 1.5, embersPerMinute: 1, freeMarkChance: 0.15, markPityDeals: 2 },
-  combat: { bleedDamage: 3, bleedInterval: 0.65, bleedDuration: 4, bleedMaxStacks: 3, burnDamage: 8, burnInterval: 0.5, burnDuration: 3, perfectDodgeWindow: 0.22, dodgeDuration: 0.34, dodgeIFrames: 0.29 }
+  run: {
+    duration: 1800,
+    stageSeconds: 300,
+    shrineMin: 150,
+    shrineMax: 255,
+    shrineLife: 60,
+    shrineHold: 1.5,
+    bossTimes: [300, 600, 900, 1200, 1500],
+    mimicUnlock: 600,
+    reaperPortalDelay: 60,
+    reaperKillDelay: 150
+  },
+  performance: {
+    maxEnemies: 150,
+    maxProjectiles: 320,
+    maxParticles: 700,
+    fixedStep: 1 / 60,
+    maxFrameDelta: 0.1
+  },
+  economy: {
+    normalDeath: 0.5,
+    mimicDeath: 1,
+    victory: 1.5,
+    embersPerMinute: 1,
+    freeMarkChance: 0.15,
+    markPityDeals: 2
+  },
+  combat: {
+    bleedDamage: 3,
+    bleedInterval: 0.65,
+    bleedDuration: 4,
+    bleedMaxStacks: 3,
+    burnDamage: 8,
+    burnInterval: 0.5,
+    burnDuration: 3,
+    perfectDodgeWindow: 0.22,
+    dodgeDuration: 0.34,
+    dodgeIFrames: 0.29
+  }
 };
 
 export const CHARACTERS = {
-  Duelist: { id: 'Duelist', title: 'The Last Gambler', unlock: 0, hp: 80, stamina: 120, speed: 205, damage: 10, attackRate: 0.46, color: '#dfc8a2', passive: 'Riposte', description: 'Lincah, rapuh, revolver dan dagger. Perfect dodge menjadi serangan balasan.' },
-  Warden: { id: 'Warden', title: 'The Ashen Wall', unlock: 180, hp: 125, stamina: 105, speed: 172, damage: 13, attackRate: 0.72, color: '#9baeb2', passive: 'Bulwark', description: 'Lebih tahan lama. Mengurangi damage masuk dan memperkuat knockback.' },
-  Hexer: { id: 'Hexer', title: 'The Oathbreaker', unlock: 220, hp: 88, stamina: 112, speed: 190, damage: 9, attackRate: 0.62, color: '#b79ad5', passive: 'Malison', description: 'Serangan kutukan lebih mudah menerapkan status dan meningkatkan damage status.' },
-  Tinkerer: { id: 'Tinkerer', title: 'The Brass Saint', unlock: 200, hp: 98, stamina: 105, speed: 184, damage: 8, attackRate: 0.52, color: '#c4a36e', passive: 'Overclock', description: 'Projectile lebih cepat dan memperoleh turret singkat dari skill pertama.' }
+  Duelist: {
+    id: 'Duelist',
+    title: 'The Last Gambler',
+    unlock: 0,
+    hp: 80,
+    stamina: 120,
+    speed: 205,
+    damage: 10,
+    attackRate: 0.46,
+    color: '#dfc8a2',
+    passive: 'Riposte',
+    description: 'Lincah, rapuh, revolver dan dagger. Perfect dodge menjadi serangan balasan.'
+  },
+  Warden: {
+    id: 'Warden',
+    title: 'The Ashen Wall',
+    unlock: 180,
+    hp: 125,
+    stamina: 105,
+    speed: 172,
+    damage: 13,
+    attackRate: 0.72,
+    color: '#9baeb2',
+    passive: 'Bulwark',
+    description: 'Lebih tahan lama. Mengurangi damage masuk dan memperkuat knockback.'
+  },
+  Hexer: {
+    id: 'Hexer',
+    title: 'The Oathbreaker',
+    unlock: 220,
+    hp: 88,
+    stamina: 112,
+    speed: 190,
+    damage: 9,
+    attackRate: 0.62,
+    color: '#b79ad5',
+    passive: 'Malison',
+    description: 'Serangan kutukan lebih mudah menerapkan status dan meningkatkan damage status.'
+  },
+  Tinkerer: {
+    id: 'Tinkerer',
+    title: 'The Brass Saint',
+    unlock: 200,
+    hp: 98,
+    stamina: 105,
+    speed: 184,
+    damage: 8,
+    attackRate: 0.52,
+    color: '#c4a36e',
+    passive: 'Overclock',
+    description: 'Projectile lebih cepat dan memperoleh turret singkat dari skill pertama.'
+  }
 };
 
 export const ENEMIES = {
@@ -63,11 +146,19 @@ export const STAT_CARDS = [
 ];
 
 export const DEMON_PRICES = [
-  { id: 'blood', name: 'Blood Price', description: 'Max HP −30% sampai shrine berikutnya.', apply: g => { const p=g.player; const lost=Math.min(Math.max(0,p.maxHp-35),p.maxHp*0.3); p.curseHpPenalty=(p.curseHpPenalty||0)+lost; p.maxHp=Math.max(35,p.maxHp-lost); p.hp=Math.min(p.hp,p.maxHp); } },
-  { id: 'fatigue', name: 'Fatigue', description: 'Biaya stamina dodge +50% sampai shrine berikutnya.', apply: g => { g.curses.fatigue=true; } },
+  { id: 'blood', name: 'Blood Price', description: 'Max HP −30% sampai shrine berikutnya.', apply: g => { const p = g.player; const lost = Math.min(Math.max(0, p.maxHp - 35), p.maxHp * 0.3); p.curseHpPenalty = (p.curseHpPenalty || 0) + lost; p.maxHp = Math.max(35, p.maxHp - lost); p.hp = Math.min(p.hp, p.maxHp); } },
+  { id: 'fatigue', name: 'Fatigue', description: 'Biaya stamina dodge +50% sampai shrine berikutnya.', apply: g => { g.curses.fatigue = true; } },
   { id: 'hunted', name: 'Hunted', description: 'Elite Rank 3 memburumu selama 60 detik.', apply: g => { g.spawnEnemy('brute', true, true); } },
-  { id: 'tithe', name: 'Tithe', description: 'Kehilangan 3 AP atau 20% XP level ini.', apply: g => { if(g.ap>=3) g.ap-=3; else g.xp*=0.8; } },
-  { id: 'silence', name: 'Silence', description: 'Satu skill aktif acak terkunci sampai shrine berikutnya.', apply: g => { const s=[1,2,3,4].filter(n=>n===1||n===2||(n===3&&g.level>=5)||(n===4&&g.level>=10)); if(s.length)g.curses.silenced=s[Math.floor(g.random()*s.length)]; } }
+  { id: 'tithe', name: 'Tithe', description: 'Kehilangan 3 AP atau 20% XP level ini.', apply: g => { if (g.ap >= 3) g.ap -= 3; else g.xp *= 0.8; } },
+  { id: 'silence', name: 'Silence', description: 'Satu skill aktif acak terkunci sampai shrine berikutnya.', apply: g => { const s = [1, 2, 3, 4].filter(n => n === 1 || n === 2 || (n === 3 && g.level >= 5) || (n === 4 && g.level >= 10)); if (s.length) g.curses.silenced = s[Math.floor(g.random() * s.length)]; } }
+];
+
+export const PACT_DEFINITIONS = [
+  { id: 'blood-tide', name: 'Blood Tide', price: 'Musuh memberikan +20% damage.', reward: '+22% Embers run' },
+  { id: 'swift-hunt', name: 'Swift Hunt', price: 'Musuh bergerak +15% lebih cepat.', reward: '+18% Embers run' },
+  { id: 'endless-hunt', name: 'Endless Hunt', price: 'Spawn musuh +18% lebih cepat.', reward: '+20% Embers run' },
+  { id: 'hollow-breath', name: 'Hollow Breath', price: 'Cooldown skill aktif +20%.', reward: '+18% Embers run' },
+  { id: 'no-respite', name: 'No Respite', price: 'Relic Blood Vial tidak menyembuhkan.', reward: '+15% Embers run' }
 ];
 
 export const XP_TO_NEXT = level => 100 + 25 * (level - 1) + 25 * Math.floor((level + 1) / 5);
