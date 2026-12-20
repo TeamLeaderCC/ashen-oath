@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#090b10" />
+  <meta name="description" content="ASHEN OATH — dark fantasy action horde roguelite prototype." />
+  <title>ASHEN OATH — Action Horde Roguelite</title>
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+  <div id="app">
+    <header id="topbar">
+      <div class="brand-wrap"><div class="brand-mark">✦</div><div><div class="brand">ASHEN OATH</div><div class="subtitle">DARK FANTASY · ACTION HORDE ROGUELITE</div></div></div>
+      <div class="top-actions"><span id="buildVersion">v0.3.0 · PROTOTYPE</span><button class="icon-btn" id="settingsBtn" aria-label="Pengaturan">⚙</button></div>
+    </header>
+    <main id="layout">
+      <section id="game-column">
+        <div id="stage-wrap">
+          <canvas id="game" width="960" height="600" role="img" aria-label="Arena permainan ASHEN OATH"></canvas>
+          <div id="hud" class="hidden">
+            <section class="hud-card player-hud">
+              <div class="hud-heading"><span id="hudCharacter">DUELIST</span><span>LV <b id="hudLevel">1</b></span></div>
+              <div class="bar-label"><span>HEALTH</span><b id="hudHp">80 / 80</b></div><div class="bar"><i id="hpFill" class="hp-fill"></i></div>
+              <div class="bar-label"><span>STAMINA</span><b id="hudStamina">120 / 120</b></div><div class="bar"><i id="staminaFill" class="stamina-fill"></i></div>
+            </section>
+            <section class="hud-card progress-hud">
+              <div class="hud-heading"><span>EXPERIENCE</span><b id="hudXp">0 / 100</b></div><div class="bar"><i id="xpFill" class="xp-fill"></i></div>
+              <div class="bar-label"><span id="hudStage">STAGE I · RANK 1</span><b id="hudKills">0 KILLS</b></div>
+              <div class="hud-subline"><span>SPIRIT <b id="hudSpiritCount">0/3</b></span><span>RELIC <b id="hudRelicCount">0/3</b></span><span>AP <b id="hudAp">0</b></span></div>
+            </section>
+            <section class="hud-card clock-hud">
+              <div class="hud-heading">SURVIVAL</div><div id="hudClock">00:00</div><div class="clock-sub" id="hudObjective">Bertahan hidup</div><div class="compass-row"><span id="compassArrow">◇</span><span id="compassText">Menunggu shrine</span></div>
+            </section>
+            <div id="bossHud" class="boss-hud hidden"><div><span id="bossName">BOSS</span><b id="bossPhase">PHASE I</b></div><div class="boss-bar"><i id="bossFill"></i></div></div>
+            <div id="interactionHint" class="interaction-hint hidden">TAHAN E UNTUK BERINTERAKSI</div>
+          </div>
+          <div id="toast" class="toast hidden" aria-live="polite"></div>
+        </div>
+        <div class="under-stage">
+          <div class="controls-copy"><b>WASD</b> Gerak · <b>Q</b> Dodge · <b>E</b> Interaksi · <b>1–4</b> Skill · <b>P</b> Jeda</div>
+          <div class="run-controls"><button id="pauseBtn" class="small-btn">Ⅱ JEDA</button><button id="speedBtn" class="small-btn">×1</button><button id="restartBtn" class="small-btn">↻ RUN BARU</button></div>
+        </div>
+        <div class="mobile-controls" id="mobileControls">
+          <div class="stick-zone" id="stickZone"><div class="stick-base"><div id="stickKnob"></div></div></div>
+          <div class="mobile-actions"><button data-action="dodge">DODGE</button><button data-action="interact">USE</button><button data-action="skill1">1</button><button data-action="skill2">2</button><button data-action="skill3">3</button><button data-action="skill4">4</button></div>
+        </div>
+      </section>
+      <aside id="sidebar">
+        <section class="side-panel"><div class="panel-title">DUELIST COMBAT KIT</div>
+          <div class="kit-row"><kbd>Q</kbd><div><b>Dodge / Riposte</b><small>Perfect dodge hanya aktif saat menghindari serangan yang sedang dilepas.</small></div><span id="dodgeState" class="status-pill">READY</span></div>
+          <div class="kit-row"><kbd>1</kbd><div><b>Dash Strike</b><small>Dash menembus jalur musuh, memberi bleed. CD 6 detik.</small></div><span id="skill1Cd" class="cooldown">READY</span></div>
+          <div class="kit-row"><kbd>2</kbd><div><b>Quickdraw</b><small>Enam tembakan cepat ke target prioritas. CD 10 detik.</small></div><span id="skill2Cd" class="cooldown">READY</span></div>
+          <div class="kit-row"><kbd>3</kbd><div><b>Smoke Bomb</b><small>Terbuka level 5. Blind dan slow musuh sekitar.</small></div><span id="skill3Cd" class="cooldown">LV 5</span></div>
+          <div class="kit-row"><kbd>4</kbd><div><b>Dead Man’s Hand</b><small>Terbuka level 10. Eksekusi musuh biasa yang ditandai.</small></div><span id="skill4Cd" class="cooldown">LV 10</span></div>
+          <div class="mini-note">AUTO: Revolver memilih target berbahaya; dagger menusuk musuh yang menempel.</div>
+        </section>
+        <section class="side-panel"><div class="panel-title">ACTIVE BUILD</div><div id="sideSpirits" class="list-empty">Belum ada Spirit</div><div class="divider"></div><div class="panel-title compact-title">RELICS</div><div id="sideRelics" class="list-empty">Belum ada Relic</div></section>
+        <section class="side-panel"><div class="panel-title">RUN INTELLIGENCE</div><div class="stat-line"><span>Damage dealt</span><b id="sideDamage">0</b></div><div class="stat-line"><span>Damage taken</span><b id="sideTaken">0</b></div><div class="stat-line"><span>Perfect dodge</span><b id="sidePerfect">0</b></div><div class="stat-line"><span>Boss defeated</span><b id="sideBosses">0</b></div><div id="runLog" class="run-log">Menunggu run dimulai…</div></section>
+      </aside>
+    </main>
+    <footer><span>ASHEN OATH · BUILD 0.3.0</span><span>LOCAL SAVE · NO BUILD STEP · HTML5 CANVAS</span><span>Made for iterative playtesting</span></footer>
+  </div>
+
+  <div id="modalRoot" class="modal-root hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-backdrop"></div><div class="modal-shell"><div class="modal-top"><div><div id="modalEyebrow" class="eyebrow">ASHEN OATH</div><h1 id="modalTitle">Title</h1></div><button id="modalClose" class="icon-btn" aria-label="Tutup">×</button></div><div id="modalBody" class="modal-body"></div><div id="modalFooter" class="modal-footer"></div></div>
+  </div>
+  <input id="importSaveInput" type="file" accept="application/json,.json" hidden />
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
